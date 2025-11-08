@@ -1,0 +1,15 @@
+{% extends 'layout.html' %}
+
+{% block title %}Nouvelle liste{% endblock %}
+
+{% block content %}
+  <h2>Créer une nouvelle liste</h2>
+  <form method="post" class="form">
+    <div class="form-group">
+      <label for="name">Nom de la liste</label>
+      <input type="text" class="form-control" id="name" name="name" required>
+    </div>
+    <button type="submit" class="btn btn-success">Créer</button>
+    <a href="/" class="btn btn-secondary">Annuler</a>
+  </form>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'layout.html' %}
+
+{% block title %}{{ activity_list.name }}{% endblock %}
+
+{% block content %}
+  <h2>{{ activity_list.name }}</h2>
+  <div class="mb-3">
+    {% if is_owner %}
+      <a href="/list/{{ activity_list.id }}/add_activity" class="btn btn-primary">Ajouter une activité</a>
+      <a href="/list/{{ activity_list.id }}/share" class="btn btn-secondary">Partager la liste</a>
+    {% endif %}
+    <a href="/list/{{ activity_list.id }}/random" class="btn btn-info">Choisir une activité aléatoirement</a>
+  </div>
+  {% if activities %}
+    <ul class="list-group">
+      {% for a in activities %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span {% if a.done %} style="text-decoration: line-through;" {% endif %}>{{ a.name }}</span>
+          <form method="post" action="/list/{{ activity_list.id }}/toggle_activity/{{ a.id }}">
+            <button type="submit" class="btn btn-sm {% if a.done %}btn-success{% else %}btn-outline-secondary{% endif %}">
+              {% if a.done %}Réalisé{% else %}Faire{% endif %}
+            </button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Aucune activité dans cette liste pour le moment.</p>
+  {% endif %}
+  <a href="/" class="btn btn-link mt-3">&larr; Retour à l’accueil</a>
+{% endblock %}

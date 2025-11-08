@@ -1,0 +1,36 @@
+{% extends 'layout.html' %}
+
+{% block title %}Accueil - Activités{% endblock %}
+
+{% block content %}
+  <h1>Vos listes d’activités</h1>
+  {% if owned_lists %}
+    <h3>Listes que vous possédez</h3>
+    <div class="list-group mb-4">
+      {% for l in owned_lists %}
+        <a href="/list/{{ l.id }}" class="list-group-item list-group-item-action">
+          {{ l.name }}
+          <span class="badge badge-primary badge-pill float-right">{{ counts.get(l.id, 0) }} activités</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>Vous n’avez pas encore créé de liste. <a href="/create_list">Commencez ici</a>.</p>
+  {% endif %}
+
+  {% if shared_lists %}
+    <h3>Listes partagées avec vous</h3>
+    <div class="list-group mb-4">
+      {% for l in shared_lists %}
+        <a href="/list/{{ l.id }}" class="list-group-item list-group-item-action">
+          {{ l.name }} (par {{ l.owner_username }})
+          <span class="badge badge-secondary badge-pill float-right">{{ counts.get(l.id, 0) }} activités</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <p>
+    Besoin d’inspiration? Essayez de créer une liste des restaurants à tester ou des loisirs à essayer!
+  </p>
+{% endblock %}

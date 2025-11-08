@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Application d'activités{% endblock %}</title>
+    <!-- Include a simple CSS framework (Bootstrap 4) from CDN -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-jcglUPsCoPv3k0hrVXUFmkX1AwsT00fCOiq/BwPIR1dmSTCe5aj5+y/UVNTfH5xT" crossorigin="anonymous">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <a class="navbar-brand" href="/">Activités</a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav mr-auto">
+          {% if user %}
+            <li class="nav-item">
+              <a class="nav-link" href="/create_list">Nouvelle liste</a>
+            </li>
+          {% endif %}
+        </ul>
+        <ul class="navbar-nav ml-auto">
+          {% if user %}
+            <li class="nav-item mr-2">
+              <span class="navbar-text">Connecté en tant que {{ user.username }}</span>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/logout">Déconnexion</a>
+            </li>
+          {% else %}
+            <li class="nav-item"><a class="nav-link" href="/login">Connexion</a></li>
+            <li class="nav-item"><a class="nav-link" href="/register">Inscription</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </nav>
+    <div class="container mt-4">
+      {% if message %}
+        <div class="alert alert-info" role="alert">
+          {{ message }}
+        </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </div>
+    <!-- Optional: jQuery and Bootstrap JS for interactive components -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXd7vMAV4N8pTqeZ3U+WFEr4rfL1RQWAOq+L0d2uVXrA9qU+AbY1Go91ER" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-07HmujKNO/lS1Y7Diym4O9BjQs9otcVogEqfbwDiJwyiQjnDPSTTpuTN13T2xSng" crossorigin="anonymous"></script>
+  </body>
+</html>
